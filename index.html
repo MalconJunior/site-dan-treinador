@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Danilo Araujo — Performance & Fitness. Preparação física para qualidade de vida e performance esportiva. Personal presencial em São Paulo e consultoria online.">
+  <title>Danilo Araujo — Preparador Físico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #05070D;
+      color: white;
+      font-family: 'Inter', Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0 20px 60px;
+      line-height: 1.6;
+    }
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 16px 20px;
+      background-color: rgba(5, 7, 13, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 20;
+    }
+    nav a {
+      color: #38BDF8;
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0 12px;
+    }
+    nav a:hover { color: white; }
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(37, 99, 235, 0.35), transparent 70%);
+      padding-top: 60px;
+    }
+    .hero img { max-width: 80%; height: auto; }
+    h1, h2, h3 { font-family: 'Archivo', Arial, sans-serif; }
+    h1 {
+      font-size: 56px;
+      font-weight: 800;
+      margin: 16px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    h2 {
+      color: #38BDF8;
+      font-size: 32px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 90px;
+      scroll-margin-top: 80px;
+    }
+    h3 { color: white; font-size: 20px; margin: 0 0 8px; }
+    p { color: #CBD5E1; max-width: 700px; margin: 10px auto; }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      max-width: 1050px;
+      margin: 30px auto 0;
+    }
+    .card {
+      background-color: #0B1220;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 28px 24px;
+      width: 310px;
+      text-align: left;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.45);
+    }
+    .card p { margin: 8px 0; }
+    .card ul { list-style: none; padding: 0; margin: 14px 0; }
+    .card li {
+      color: #CBD5E1;
+      padding: 6px 0 6px 26px;
+      position: relative;
+    }
+    .card li::before {
+      content: "✓";
+      color: #38BDF8;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+    .preco {
+      color: #38BDF8;
+      font-size: 24px;
+      font-weight: 800;
+      font-family: 'Archivo', Arial, sans-serif;
+      margin-top: 16px;
+    }
+    .passo {
+      font-family: 'Archivo', Arial, sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      color: #2563EB;
+    }
+    .botao {
+      display: inline-block;
+      background-color: #2563EB;
+      color: white;
+      padding: 16px 34px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 20px;
+      box-shadow: 0 0 24px rgba(37, 99, 235, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .botao:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.8);
+    }
+    .flutuante {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background-color: #25D366;
+      color: white;
+      padding: 14px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      z-index: 10;
+    }
+    .revelar {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .revelar.visivel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 36px; }
+      h2 { font-size: 24px; }
+      .card { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#servicos">Serviços</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#planos">Planos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <div class="hero">
+    <img src="logo.png" alt="Danilo Araujo — Performance & Fitness" width="300">
+    <h1>Danilo Araujo</h1>
+    <p>Preparador físico — qualidade de vida e performance esportiva.</p>
+    <a class="botao" href="https://wa.me/5511961406124?text=Oi%2C%20Danilo!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener noreferrer">Começar agora</a>
+  </div>
+
+  <h2 id="servicos" class="revelar">Como posso te ajudar</h2>
+  <div class="cards">
+    <div class="card revelar">
+      <h3>Consultoria Online</h3>
+      <p>Treino individualizado com avaliação física, vídeos demonstrativos e suporte no WhatsApp.</p>
+    </div>
+    <div class="card revelar">
+      <h3>Personal Presencial</h3>
+      <p>Aulas acompanhadas de perto, com foco em técnica, intensidade e progressão de carga.</p>
+    </div>
+    <div class="card revelar">
+      <h3>Híbrido</h3>
+      <p>Consultoria online + encontros presenciais pra ajuste técnico.</p>
+    </div>
+  </div>
+
+  <h2 class="revelar">Como funciona</h2>
+  <div class="cards">
+    <div class="card revelar">
+      <div class="passo">1</div>
+      <h3>Conversa</h3>
+      <p>Você me chama no WhatsApp e conta seu objetivo, rotina e nível atual.</p>
+    </div>
+    <div class="card revelar">
+      <div class="passo">2</div>
+      <h3>Avaliação</h3>
+      <p>Anamnese completa e avaliação postural/funcional pra montar seu plano.</p>
+    </div>
+    <div class="card revelar">
+      <div class="passo">3</div>
+      <h3>Treino</h3>
+      <p>Prescrição individualizada, com acompanhamento e ajustes conforme sua evolução.</p>
+    </div>
+  </div>
+
+  <h2 id="sobre" class="revelar">Sobre mim</h2>
+  <div class="card revelar" style="max-width: 700px; margin: 30px auto 0; width: auto; text-align: center;">
+    <p>Atuo com preparação física voltada à qualidade de vida e à performance esportiva. Meu trabalho é estruturar treinos individualizados, respeitando o nível, a rotina e os objetivos de cada aluno — seja para viver com mais saúde e disposição, seja para evoluir no esporte.</p>
+    <p><strong>Presencial em São Paulo · Consultoria online pra qualquer lugar</strong></p>
+  </div>
+
+  <h2 id="planos" class="revelar">Planos</h2>
+  <div class="cards">
+    <div class="card revelar">
+      <h3>Consultoria Online — Essencial</h3>
+      <p>Estética, hipertrofia e qualidade de vida.</p>
+      <ul>
+        <li>Anamnese e avaliação postural/funcional</li>
+        <li>Prescrição individualizada</li>
+        <li>Vídeos demonstrativos</li>
+        <li>Suporte no WhatsApp (resposta em até 24h úteis)</li>
+      </ul>
+      <p class="preco">R$ 160/mês</p>
+      <p>Trimestral R$ 140/mês · Semestral R$ 125/mês</p>
+    </div>
+    <div class="card revelar">
+      <h3>Consultoria Online — Performance</h3>
+      <p>Atletas, reabilitação e alta demanda.</p>
+      <ul>
+        <li>Tudo do Essencial</li>
+        <li>Periodização pelo calendário de jogos/provas</li>
+        <li>Análise semanal de vídeos de execução</li>
+        <li>Feedback semanal + chamada de vídeo mensal</li>
+      </ul>
+      <p class="preco">R$ 240/mês</p>
+      <p>Trimestral R$ 210/mês · Semestral R$ 185/mês</p>
+    </div>
+    <div class="card revelar">
+      <h3>Híbrido Essencial</h3>
+      <p>Consultoria + encontros presenciais.</p>
+      <ul>
+        <li>Tudo da Consultoria Essencial</li>
+        <li>Encontros de ajuste técnico e progressão de cargas</li>
+      </ul>
+      <p class="preco">a partir de R$ 300/mês</p>
+      <p>1 encontro R$ 300 · 2 encontros R$ 440 · 4 encontros R$ 600</p>
+    </div>
+    <div class="card revelar">
+      <h3>Híbrido Performance</h3>
+      <p>Consultoria Performance + treinos-chave presenciais.</p>
+      <ul>
+        <li>Tudo da Consultoria Performance</li>
+        <li>Treinos de potência, força e retorno de lesão</li>
+        <li>Testes funcionais e de desempenho periódicos</li>
+      </ul>
+      <p class="preco">a partir de R$ 390/mês</p>
+      <p>1 encontro R$ 390 · 2 encontros R$ 540 · 4 encontros R$ 720</p>
+    </div>
+    <div class="card revelar">
+      <h3>Personal Presencial</h3>
+      <p>Aulas 100% acompanhadas.</p>
+      <ul>
+        <li>Técnica, intensidade e progressão de carga</li>
+        <li>Avaliação inicial e reavaliações trimestrais</li>
+      </ul>
+      <p class="preco">a partir de R$ 920/mês</p>
+      <p>2x na semana R$ 920 · 3x na semana R$ 1.260</p>
+    </div>
+  </div>
+
+  <h2 class="revelar">Dúvidas frequentes</h2>
+  <div class="cards">
+    <div class="card revelar">
+      <h3>Preciso já treinar pra começar?</h3>
+      <p>Não. O treino é montado pro seu nível atual, seja você iniciante ou atleta.</p>
+    </div>
+    <div class="card revelar">
+      <h3>A avaliação física está incluída?</h3>
+      <p>Sim, nos planos de consultoria, híbrido e personal.</p>
+    </div>
+    <div class="card revelar">
+      <h3>Como funciona a consultoria online?</h3>
+      <p>Você recebe treino individualizado, vídeos demonstrativos e suporte no WhatsApp pra dúvidas e ajustes.</p>
+    </div>
+  </div>
+
+  <div class="hero" style="min-height: auto; padding: 80px 20px; margin-top: 90px;">
+    <h2 id="contato" style="margin-top: 0;">Vamos treinar?</h2>
+    <p>Atendimento presencial em São Paulo e consultoria online pra qualquer lugar. Me chama no WhatsApp pra conversar sobre seu objetivo.</p>
+    <a class="botao" href="https://wa.me/5511961406124?text=Oi%2C%20Danilo!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+  </div>
+
+  <p style="margin-top: 80px; color: #94A3B8; font-size: 14px;">
+    Danilo Araujo — Performance & Fitness<br>
+    @dantreinador_
+  </p>
+
+  <a class="flutuante" href="https://wa.me/5511961406124?text=Oi%2C%20Danilo!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+
+  <!-- A FAZER: fotos ou vídeos reais do Dan -->
+  <script>
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add('visivel');
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.revelar').forEach((el) => observador.observe(el));
+  </script>
+</body>
+</html>
