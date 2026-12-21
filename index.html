@@ -1,318 +1,708 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Danilo Araujo — Performance & Fitness. Preparação física para qualidade de vida e performance esportiva. Personal presencial em São Paulo e consultoria online.">
-  <title>Danilo Araujo — Preparador Físico</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      background-color: #05070D;
-      color: white;
-      font-family: 'Inter', Arial, sans-serif;
-      text-align: center;
-      margin: 0;
-      padding: 0 20px 60px;
-      line-height: 1.6;
-    }
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      padding: 16px 20px;
-      background-color: rgba(5, 7, 13, 0.85);
-      backdrop-filter: blur(8px);
-      z-index: 20;
-    }
-    nav a {
-      color: #38BDF8;
-      text-decoration: none;
-      font-weight: 600;
-      margin: 0 12px;
-    }
-    nav a:hover { color: white; }
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at center, rgba(37, 99, 235, 0.35), transparent 70%);
-      padding-top: 60px;
-    }
-    .hero img { max-width: 80%; height: auto; }
-    h1, h2, h3 { font-family: 'Archivo', Arial, sans-serif; }
-    h1 {
-      font-size: 56px;
-      font-weight: 800;
-      margin: 16px 0 8px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-    h2 {
-      color: #38BDF8;
-      font-size: 32px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-top: 90px;
-      scroll-margin-top: 80px;
-    }
-    h3 { color: white; font-size: 20px; margin: 0 0 8px; }
-    p { color: #CBD5E1; max-width: 700px; margin: 10px auto; }
-    .cards {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      justify-content: center;
-      max-width: 1050px;
-      margin: 30px auto 0;
-    }
-    .card {
-      background-color: #0B1220;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 16px;
-      padding: 28px 24px;
-      width: 310px;
-      text-align: left;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.45);
-    }
-    .card p { margin: 8px 0; }
-    .card ul { list-style: none; padding: 0; margin: 14px 0; }
-    .card li {
-      color: #CBD5E1;
-      padding: 6px 0 6px 26px;
-      position: relative;
-    }
-    .card li::before {
-      content: "✓";
-      color: #38BDF8;
-      font-weight: bold;
-      position: absolute;
-      left: 0;
-    }
-    .preco {
-      color: #38BDF8;
-      font-size: 24px;
-      font-weight: 800;
-      font-family: 'Archivo', Arial, sans-serif;
-      margin-top: 16px;
-    }
-    .passo {
-      font-family: 'Archivo', Arial, sans-serif;
-      font-size: 40px;
-      font-weight: 800;
-      color: #2563EB;
-    }
-    .botao {
-      display: inline-block;
-      background-color: #2563EB;
-      color: white;
-      padding: 16px 34px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 600;
-      margin-top: 20px;
-      box-shadow: 0 0 24px rgba(37, 99, 235, 0.55);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .botao:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 0 36px rgba(56, 189, 248, 0.8);
-    }
-    .flutuante {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      background-color: #25D366;
-      color: white;
-      padding: 14px 22px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 600;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-      z-index: 10;
-    }
-    .revelar {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .revelar.visivel {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    @media (max-width: 600px) {
-      h1 { font-size: 36px; }
-      h2 { font-size: 24px; }
-      .card { width: 100%; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Danilo Araujo — Performance &amp; Fitness</title>
+<meta name="description" content="Danilo Araujo, preparador físico em São Paulo: personal presencial, consultoria online e formato híbrido, com avaliação física incluída. Qualidade de vida e performance esportiva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#04060c; --ink:#070d1d; --panel:#0a1226; --panel2:#0d1730;
+    --blue:#1e6bff; --blue2:#2f8cff; --cyan:#45c8ff;
+    --text:#f2f6ff; --muted:#a9b8d6; --line:rgba(90,150,255,.22);
+    --wa:#128c4b; --wa2:#17a857;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:clip}
+  body{margin:0;background:var(--black);color:var(--text);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  button{font:inherit;min-height:44px;cursor:pointer}
+  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+  h1,h2,h3,.display{font-family:"Anton",sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.98;margin:0}
+  h2{font-size:clamp(2.1rem,5.2vw,3.6rem)}
+  h2 .azul,.azul{color:var(--blue2)}
+  .kicker{color:var(--cyan);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;margin:0 0 14px}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:56ch}
+  section{padding:84px 0}
+  [id]{scroll-margin-top:96px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s,border-color .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-blue{background:var(--blue);color:#fff;box-shadow:0 12px 34px rgba(30,107,255,.4)}
+  .btn-blue:hover{background:var(--blue2)}
+  .btn-ghost{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(4,6,12,.35)}
+  .btn-ghost:hover{border-color:var(--cyan)}
+  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 12px 34px rgba(18,140,75,.35)}
+  .btn-wa:hover{background:var(--wa2)}
+  .btn-wa svg{flex:none}
+
+  /* entrada suave */
+  @keyframes sobe{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .hero-in>*{animation:sobe .7s ease both}
+  .hero-in>*:nth-child(2){animation-delay:.08s}
+  .hero-in>*:nth-child(3){animation-delay:.16s}
+  .hero-in>*:nth-child(4){animation-delay:.24s}
+  .hero-in>*:nth-child(5){animation-delay:.32s}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- nav ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(4,6,12,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:28px;padding:14px 0;position:relative}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}
+  .logo .mono{font-family:"Anton",sans-serif;font-size:1.3rem;color:#fff;border:2px solid var(--blue2);border-radius:10px;padding:3px 9px;line-height:1.15}
+  .logo .nome{font-family:"Anton",sans-serif;font-size:1.3rem;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+  .logo .nome small{display:block;font-family:"Archivo",sans-serif;font-size:.58rem;font-weight:800;letter-spacing:.3em;color:var(--cyan);margin-top:4px}
+  .nav-links{display:flex;gap:26px;margin-left:auto}
+  .nav-links a{text-decoration:none;font-weight:600;color:var(--muted);padding:10px 2px}
+  .nav-links a:hover{color:#fff}
+  .nav .btn{padding:10px 20px}
+  .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:12px;color:#fff;width:48px;font-size:1.3rem}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:0;overflow:hidden;
+    background:
+      radial-gradient(900px 560px at 85% 8%,rgba(30,107,255,.34),transparent 62%),
+      radial-gradient(640px 420px at 8% 96%,rgba(47,140,255,.16),transparent 60%),
+      linear-gradient(180deg,var(--ink),var(--black))}
+  .hero::before{content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(rgba(90,150,255,.09) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(90,150,255,.09) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(820px 520px at 78% 32%,#000 0%,transparent 72%);
+            mask-image:radial-gradient(820px 520px at 78% 32%,#000 0%,transparent 72%)}
+  .hero-art{position:absolute;right:-2%;top:50%;transform:translateY(-52%);pointer-events:none;user-select:none}
+  .hero-art .da{font-family:"Anton",sans-serif;font-size:clamp(15rem,34vw,30rem);line-height:.85;color:transparent;
+    -webkit-text-stroke:3px rgba(69,200,255,.4);letter-spacing:-.02em}
+  .hero-art .anel{position:absolute;border:2px solid rgba(47,140,255,.35);border-radius:50%}
+  .hero-art .anel.a1{width:340px;height:340px;right:6%;top:-70px}
+  .hero-art .anel.a2{width:520px;height:520px;right:-14%;top:-160px;border-color:rgba(47,140,255,.18)}
+  .hero-art .risco{position:absolute;left:2%;bottom:6%;width:56%;height:12px;background:var(--blue);transform:skewX(-24deg);border-radius:3px;box-shadow:0 0 34px rgba(30,107,255,.65)}
+  .hero-in{position:relative;padding:110px 0 120px;max-width:700px}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(10,18,38,.7);
+    padding:7px 14px;border-radius:999px;font-size:.8rem;font-weight:700;color:var(--cyan);margin-bottom:22px}
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--cyan);display:block}
+  h1{font-size:clamp(3rem,8.5vw,5.6rem)}
+  h1 .outline{color:transparent;-webkit-text-stroke:2px var(--blue2)}
+  .hero p{color:#d6e2f8;font-size:1.15rem;max-width:50ch;margin:22px 0 32px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:36px;color:var(--muted);font-weight:600;font-size:.95rem;padding:0}
+  .hero-points li{list-style:none}
+  .hero-points li::before{content:"✓ ";color:var(--cyan);font-weight:800}
+
+  /* ---------- marquee ---------- */
+  .strip-wrap{overflow:hidden;padding:24px 0;margin:-24px 0;position:relative;z-index:2}
+  .strip{background:var(--blue);overflow:hidden;padding:14px 0;transform:rotate(-1deg) scale(1.02)}
+  .strip-track{display:flex;gap:0;width:max-content;animation:slide 26s linear infinite}
+  .strip span{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.25rem;padding:0 22px;white-space:nowrap;color:#fff}
+  .strip span::after{content:"◆";margin-left:44px;font-size:.8rem;vertical-align:middle;color:#bcd8ff}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ---------- sobre ---------- */
+  .sobre{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .sobre-arte{position:relative}
+  .sobre-arte .painel{position:relative;overflow:hidden;border-radius:var(--radius);aspect-ratio:4/5;
+    background:
+      radial-gradient(520px 380px at 82% 0%,rgba(69,200,255,.4),transparent 60%),
+      linear-gradient(155deg,#0d2a66 0%,var(--panel) 52%,var(--black) 100%);
+    border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:34px}
+  .sobre-arte .painel::before{content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(rgba(90,150,255,.12) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(90,150,255,.12) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:linear-gradient(200deg,#000 0%,transparent 68%);
+            mask-image:linear-gradient(200deg,#000 0%,transparent 68%)}
+  .sobre-arte .da-grande{position:relative;font-family:"Anton",sans-serif;font-size:clamp(7rem,16vw,11.5rem);line-height:.88;color:#fff}
+  .sobre-arte .da-grande span{color:transparent;-webkit-text-stroke:3px var(--cyan)}
+  .sobre-arte .risco{position:relative;width:120px;height:10px;background:var(--blue);transform:skewX(-24deg);border-radius:3px;margin:22px 0}
+  .sobre-arte .assinatura{position:relative}
+  .sobre-arte .assinatura .nome{font-family:"Anton",sans-serif;font-size:1.9rem;text-transform:uppercase;line-height:1}
+  .sobre-arte .assinatura .sub{color:var(--cyan);font-weight:800;letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;margin-top:8px}
+  .sobre-arte .assinatura .handle{color:var(--muted);font-weight:600;margin-top:14px;font-size:.95rem}
+  .sobre-arte::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--blue);border-radius:var(--radius);z-index:-1}
+  .checklist{list-style:none;padding:0;margin:28px 0 34px;display:grid;gap:14px}
+  .checklist li{display:flex;gap:14px;align-items:flex-start}
+  .checklist .ico{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(30,107,255,.16);border:1px solid var(--line);
+    display:grid;place-items:center;color:var(--cyan);font-weight:800}
+  .checklist b{display:block}
+  .checklist span{color:var(--muted);font-size:.96rem}
+
+  /* ---------- como funciona ---------- */
+  .passos{background:linear-gradient(180deg,var(--ink),var(--black));border-block:1px solid var(--line)}
+  .passos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .passo{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px}
+  .passo .num{font-family:"Anton",sans-serif;font-size:3rem;color:transparent;-webkit-text-stroke:2px var(--blue2);line-height:1}
+  .passo h3{font-size:1.35rem;margin:16px 0 8px}
+  .passo p{color:var(--muted);margin:0}
+
+  /* ---------- formatos ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .card-arte{position:relative;height:168px;overflow:hidden;display:grid;place-items:center;
+    background:radial-gradient(380px 220px at 80% 0%,rgba(69,200,255,.38),transparent 62%),linear-gradient(150deg,#0d2a66,var(--ink))}
+  .card-arte::before{content:"";position:absolute;inset:0;
+    background:linear-gradient(rgba(90,150,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(90,150,255,.13) 1px,transparent 1px);
+    background-size:36px 36px}
+  .card-arte svg{position:relative;width:76px;height:76px;color:var(--cyan)}
+  .card-arte .tag-arte{position:absolute;left:18px;bottom:14px;font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.85);font-size:.95rem}
+  .card-body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card h3{font-size:1.5rem}
+  .card p{color:var(--muted);margin:0;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tags span{font-size:.78rem;font-weight:700;color:var(--cyan);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+
+  /* ---------- planos ---------- */
+  .planos{background:radial-gradient(900px 480px at 50% -10%,rgba(30,107,255,.28),transparent 65%),var(--ink);border-block:1px solid var(--line)}
+  .grupo{margin-top:52px}
+  .grupo-cab{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-bottom:22px}
+  .grupo-cab h3{font-size:1.7rem}
+  .grupo-cab .nota{color:var(--muted);font-size:.95rem}
+  .periodos{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;margin-left:auto}
+  .periodos button{background:none;border:0;color:var(--muted);font-weight:700;border-radius:999px;padding:8px 18px;min-height:40px}
+  .periodos button[aria-pressed="true"]{background:var(--blue);color:#fff}
+  .planos-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;align-items:stretch}
+  .plano{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;display:flex;flex-direction:column;position:relative}
+  .plano.destaque{background:linear-gradient(180deg,#0d2a66,#0a1736);border-color:var(--blue2);box-shadow:0 24px 60px rgba(30,107,255,.35)}
+  .plano .selo{position:absolute;top:-14px;left:28px;background:var(--blue);color:#fff;
+    font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 16px;border-radius:999px;white-space:nowrap}
+  .plano h4{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:1.5rem;margin:0;line-height:1}
+  .plano .desc{color:var(--muted);margin:10px 0 0;font-size:.96rem}
+  .plano .preco{font-family:"Anton",sans-serif;font-size:2.6rem;margin:18px 0 2px;color:#fff;line-height:1}
+  .plano .preco small{font-family:"Archivo",sans-serif;font-size:.85rem;color:var(--muted);font-weight:600}
+  .plano .preco .valor{display:inline-block}
+  .plano .preco .valor.trocou{animation:sobe .35s ease both}
+  .plano ul{list-style:none;padding:0;margin:20px 0 28px;display:grid;gap:11px;color:#d6e2f8;flex:1}
+  .plano li::before{content:"✓ ";color:var(--cyan);font-weight:800}
+  .plano .btn{width:100%}
+  .faixas{display:grid;gap:10px;margin:20px 0 28px;flex:1;align-content:start}
+  .faixa{display:flex;align-items:baseline;justify-content:space-between;gap:16px;background:rgba(4,6,12,.4);
+    border:1px solid var(--line);border-radius:12px;padding:13px 16px}
+  .faixa .rotulo{color:#d6e2f8;font-weight:600}
+  .faixa .valor-faixa{font-family:"Anton",sans-serif;font-size:1.35rem;color:#fff;white-space:nowrap}
+  .faixa .valor-faixa small{font-family:"Archivo",sans-serif;font-size:.78rem;color:var(--muted);font-weight:600}
+  .plano-largo{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+  .plano-largo .faixas{margin:0}
+  .plano-largo .btn{width:auto;margin-top:22px}
+
+  /* ---------- faq + mensagem ---------- */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .faq-item{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--panel);overflow:hidden}
+  .faq-item button{width:100%;background:none;border:0;color:#fff;text-align:left;font-weight:700;padding:18px 20px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  .faq-item button .seta{color:var(--cyan);transition:transform .2s;flex:none}
+  .faq-item.aberto button .seta{transform:rotate(180deg)}
+  .faq-item .resp{display:none;padding:0 20px 18px;color:var(--muted)}
+  .faq-item.aberto .resp{display:block}
+  .montador{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .montador label{display:block;font-weight:700;margin:18px 0 8px}
+  .montador label:first-child{margin-top:0}
+  .montador select{width:100%;background:var(--ink);color:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;min-height:48px}
+  .preview{background:var(--ink);border:1px dashed rgba(69,200,255,.45);border-radius:12px;padding:16px;color:#d6e2f8;margin:20px 0;white-space:pre-wrap}
+  .montador-acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .copiado{color:var(--cyan);font-weight:700;opacity:0;transition:opacity .2s}
+  .copiado.on{opacity:1}
+
+  /* ---------- cta / footer ---------- */
+  .cta{background:linear-gradient(120deg,#0a2a6e,var(--blue) 60%,#0a2a6e);border-radius:26px;padding:56px 40px;text-align:center}
+  .cta h2{font-size:clamp(2.2rem,6vw,4rem)}
+  .cta p{color:#dbeaff;max-width:52ch;margin:16px auto 30px}
+  .cta .btn-wa{box-shadow:none}
+  .cta .btn-ghost{background:transparent}
+  footer{border-top:1px solid var(--line);padding:44px 0 110px;color:var(--muted)}
+  .foot{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+  .foot a{color:var(--cyan);font-weight:700;text-decoration:none;padding:8px 0;display:inline-block}
+  .foot .logo{color:#fff}
+
+  /* ---------- whatsapp flutuante ---------- */
+  .wa-flutuante{position:fixed;right:18px;z-index:60;display:inline-flex;align-items:center;gap:9px;
+    background:var(--wa);color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:13px 20px;
+    box-shadow:0 14px 36px rgba(0,0,0,.45);transition:transform .15s,background .15s;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .wa-flutuante:hover{background:var(--wa2);transform:translateY(-2px)}
+
+  @media (max-width:900px){
+    section{padding:60px 0}
+    .sobre,.duas{grid-template-columns:1fr;gap:40px}
+    .passos-grid,.cards,.planos-grid{grid-template-columns:1fr}
+    .plano-largo{grid-template-columns:1fr}
+    .plano-largo .btn{width:100%}
+    .plano.destaque{margin-top:14px}
+    .periodos{margin-left:0}
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(4,6,12,.97);
+      flex-direction:column;gap:0;padding:10px 20px 18px;border-bottom:1px solid var(--line)}
+    .nav-links.aberto{display:flex}
+    .nav-links a{padding:14px 2px;border-bottom:1px solid var(--line)}
+    .nav .btn{display:none}
+    .burger{display:block}
+    .hero-in{padding:72px 0 96px}
+    .hero-art{right:-38%;opacity:.55}
+    .cta{padding:42px 22px}
+    .logo .nome{font-size:1.1rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .strip-track{animation:none}
+    html{scroll-behavior:auto}
+    .hero-in>*,.plano .preco .valor.trocou{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+    .btn,.wa-flutuante{transition:none}
+  }
+</style>
 </head>
 <body>
-  <nav>
-    <a href="#servicos">Serviços</a>
-    <a href="#sobre">Sobre</a>
-    <a href="#planos">Planos</a>
-    <a href="#contato">Contato</a>
-  </nav>
 
-  <div class="hero">
-    <img src="logo.png" alt="Danilo Araujo — Performance & Fitness" width="300">
-    <h1>Danilo Araujo</h1>
-    <p>Preparador físico — qualidade de vida e performance esportiva.</p>
-    <a class="botao" href="https://wa.me/5511961406124?text=Oi%2C%20Danilo!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener noreferrer">Começar agora</a>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#inicio" aria-label="Danilo Araujo — Performance e Fitness">
+      <span class="mono">DA</span>
+      <span class="nome">Danilo Araujo<small>Performance &amp; Fitness</small></span>
+    </a>
+    <nav class="nav-links" id="menu" aria-label="Seções do site">
+      <a href="#sobre">Sobre</a>
+      <a href="#formatos">Formatos</a>
+      <a href="#planos">Planos</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-blue" href="#contato">Começar agora</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
   </div>
+</header>
 
-  <h2 id="servicos" class="revelar">Como posso te ajudar</h2>
-  <div class="cards">
-    <div class="card revelar">
-      <h3>Consultoria Online</h3>
-      <p>Treino individualizado com avaliação física, vídeos demonstrativos e suporte no WhatsApp.</p>
-    </div>
-    <div class="card revelar">
-      <h3>Personal Presencial</h3>
-      <p>Aulas acompanhadas de perto, com foco em técnica, intensidade e progressão de carga.</p>
-    </div>
-    <div class="card revelar">
-      <h3>Híbrido</h3>
-      <p>Consultoria online + encontros presenciais pra ajuste técnico.</p>
-    </div>
-  </div>
+<main id="inicio">
 
-  <h2 class="revelar">Como funciona</h2>
-  <div class="cards">
-    <div class="card revelar">
-      <div class="passo">1</div>
-      <h3>Conversa</h3>
-      <p>Você me chama no WhatsApp e conta seu objetivo, rotina e nível atual.</p>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-art" aria-hidden="true">
+      <span class="anel a2"></span><span class="anel a1"></span>
+      <div class="da">DA</div>
+      <span class="risco"></span>
     </div>
-    <div class="card revelar">
-      <div class="passo">2</div>
-      <h3>Avaliação</h3>
-      <p>Anamnese completa e avaliação postural/funcional pra montar seu plano.</p>
+    <div class="wrap">
+      <div class="hero-in">
+        <span class="badge"><i></i> São Paulo · Presencial e online</span>
+        <h1>Treino com direção.<br><span class="outline">Resultado</span> com constância.</h1>
+        <p>Sou o Danilo Araujo, preparador físico. Meu trabalho é qualidade de vida e performance esportiva: treino montado pelo seu objetivo, execução corrigida e evolução acompanhada semana a semana.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-wa" href="https://wa.me/5511961406124?text=Oi%2C%20Dan!%20Vi%20seu%20site%20e%20quero%20come%C3%A7ar%20a%20treinar.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+            Chamar no WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#planos">Ver os planos</a>
+        </div>
+        <ul class="hero-points">
+          <li>Avaliação física incluída</li>
+          <li>Treino individualizado</li>
+          <li>Acompanhamento de evolução</li>
+        </ul>
+      </div>
     </div>
-    <div class="card revelar">
-      <div class="passo">3</div>
-      <h3>Treino</h3>
-      <p>Prescrição individualizada, com acompanhamento e ajustes conforme sua evolução.</p>
-    </div>
-  </div>
+  </section>
 
-  <h2 id="sobre" class="revelar">Sobre mim</h2>
-  <div class="card revelar" style="max-width: 700px; margin: 30px auto 0; width: auto; text-align: center;">
-    <p>Atuo com preparação física voltada à qualidade de vida e à performance esportiva. Meu trabalho é estruturar treinos individualizados, respeitando o nível, a rotina e os objetivos de cada aluno — seja para viver com mais saúde e disposição, seja para evoluir no esporte.</p>
-    <p><strong>Presencial em São Paulo · Consultoria online pra qualquer lugar</strong></p>
-  </div>
-
-  <h2 id="planos" class="revelar">Planos</h2>
-  <div class="cards">
-    <div class="card revelar">
-      <h3>Consultoria Online — Essencial</h3>
-      <p>Estética, hipertrofia e qualidade de vida.</p>
-      <ul>
-        <li>Anamnese e avaliação postural/funcional</li>
-        <li>Prescrição individualizada</li>
-        <li>Vídeos demonstrativos</li>
-        <li>Suporte no WhatsApp (resposta em até 24h úteis)</li>
-      </ul>
-      <p class="preco">R$ 160/mês</p>
-      <p>Trimestral R$ 140/mês · Semestral R$ 125/mês</p>
-    </div>
-    <div class="card revelar">
-      <h3>Consultoria Online — Performance</h3>
-      <p>Atletas, reabilitação e alta demanda.</p>
-      <ul>
-        <li>Tudo do Essencial</li>
-        <li>Periodização pelo calendário de jogos/provas</li>
-        <li>Análise semanal de vídeos de execução</li>
-        <li>Feedback semanal + chamada de vídeo mensal</li>
-      </ul>
-      <p class="preco">R$ 240/mês</p>
-      <p>Trimestral R$ 210/mês · Semestral R$ 185/mês</p>
-    </div>
-    <div class="card revelar">
-      <h3>Híbrido Essencial</h3>
-      <p>Consultoria + encontros presenciais.</p>
-      <ul>
-        <li>Tudo da Consultoria Essencial</li>
-        <li>Encontros de ajuste técnico e progressão de cargas</li>
-      </ul>
-      <p class="preco">a partir de R$ 300/mês</p>
-      <p>1 encontro R$ 300 · 2 encontros R$ 440 · 4 encontros R$ 600</p>
-    </div>
-    <div class="card revelar">
-      <h3>Híbrido Performance</h3>
-      <p>Consultoria Performance + treinos-chave presenciais.</p>
-      <ul>
-        <li>Tudo da Consultoria Performance</li>
-        <li>Treinos de potência, força e retorno de lesão</li>
-        <li>Testes funcionais e de desempenho periódicos</li>
-      </ul>
-      <p class="preco">a partir de R$ 390/mês</p>
-      <p>1 encontro R$ 390 · 2 encontros R$ 540 · 4 encontros R$ 720</p>
-    </div>
-    <div class="card revelar">
-      <h3>Personal Presencial</h3>
-      <p>Aulas 100% acompanhadas.</p>
-      <ul>
-        <li>Técnica, intensidade e progressão de carga</li>
-        <li>Avaliação inicial e reavaliações trimestrais</li>
-      </ul>
-      <p class="preco">a partir de R$ 920/mês</p>
-      <p>2x na semana R$ 920 · 3x na semana R$ 1.260</p>
+  <div class="strip-wrap" aria-hidden="true">
+    <div class="strip">
+      <div class="strip-track" id="stripTrack">
+        <span>Qualidade de vida</span><span>Performance</span><span>Força</span><span>Condicionamento</span><span>Postura</span><span>Constância</span>
+      </div>
     </div>
   </div>
 
-  <h2 class="revelar">Dúvidas frequentes</h2>
-  <div class="cards">
-    <div class="card revelar">
-      <h3>Preciso já treinar pra começar?</h3>
-      <p>Não. O treino é montado pro seu nível atual, seja você iniciante ou atleta.</p>
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="wrap sobre">
+      <div class="sobre-arte" aria-hidden="true">
+        <div class="painel">
+          <div>
+            <div class="da-grande">D<span>A</span></div>
+            <div class="risco"></div>
+          </div>
+          <div class="assinatura">
+            <div class="nome">Danilo Araujo</div>
+            <div class="sub">Performance &amp; Fitness</div>
+            <div class="handle">@dantreinador_ · São Paulo</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="kicker">Sobre o Dan</p>
+        <h2>Não é só passar treino. <span class="azul">É acompanhar você.</span></h2>
+        <p class="lead" style="margin-top:18px">Preparador físico em São Paulo, com atendimento presencial e consultoria online pra qualquer lugar. O foco é um só: você evoluir com segurança, no seu ritmo, seja pra qualidade de vida ou pra performance no esporte.</p>
+        <ul class="checklist">
+          <li><span class="ico">1</span><div><b>Avaliação antes de começar</b><span>Anamnese e avaliação física incluídas pra definir ponto de partida, limitações e objetivo.</span></div></li>
+          <li><span class="ico">2</span><div><b>Treino montado pra você</b><span>Prescrição individualizada: exercícios, cargas e progressão pensados pra sua rotina.</span></div></li>
+          <li><span class="ico">3</span><div><b>Ajuste conforme a evolução</b><span>Progresso acompanhado e treino atualizado pra você não estagnar.</span></div></li>
+        </ul>
+        <a class="btn btn-blue" href="#formatos">Conhecer os formatos</a>
+      </div>
     </div>
-    <div class="card revelar">
-      <h3>A avaliação física está incluída?</h3>
-      <p>Sim, nos planos de consultoria, híbrido e personal.</p>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="passos">
+    <div class="wrap">
+      <p class="kicker">Como funciona</p>
+      <h2>Do primeiro papo <span class="azul">ao resultado</span></h2>
+      <div class="passos-grid">
+        <article class="passo"><div class="num">01</div><h3>Conversa inicial</h3><p>Você chama no WhatsApp, conta seu objetivo, sua rotina e quanto tempo tem pra treinar.</p></article>
+        <article class="passo"><div class="num">02</div><h3>Avaliação e plano</h3><p>Avaliação física incluída e montagem do treino no formato que combina com você.</p></article>
+        <article class="passo"><div class="num">03</div><h3>Treino e evolução</h3><p>Execução acompanhada, cargas ajustadas e progresso medido ao longo das semanas.</p></article>
+      </div>
     </div>
-    <div class="card revelar">
-      <h3>Como funciona a consultoria online?</h3>
-      <p>Você recebe treino individualizado, vídeos demonstrativos e suporte no WhatsApp pra dúvidas e ajustes.</p>
+  </section>
+
+  <!-- FORMATOS -->
+  <section id="formatos">
+    <div class="wrap">
+      <p class="kicker">Formatos</p>
+      <h2>Presencial, online <span class="azul">ou os dois</span></h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card-arte" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>
+            <span class="tag-arte">São Paulo</span>
+          </div>
+          <div class="card-body">
+            <h3>Personal presencial</h3>
+            <p>Acompanhamento lado a lado em São Paulo: correção de execução, carga certa e incentivo em cada série, com avaliação física incluída.</p>
+            <div class="tags"><span>2x ou 3x por semana</span><span>Avaliação incluída</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-arte" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.8h3"/></svg>
+            <span class="tag-arte">De qualquer lugar</span>
+          </div>
+          <div class="card-body">
+            <h3>Consultoria online</h3>
+            <p>Treino individualizado pra sua academia ou pra casa, com vídeos demonstrativos, suporte no WhatsApp e avaliação física incluída.</p>
+            <div class="tags"><span>Essencial ou Performance</span><span>Suporte no WhatsApp</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-arte" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4M4 7h13M16 21l4-4-4-4M20 17H7"/></svg>
+            <span class="tag-arte">O melhor dos dois</span>
+          </div>
+          <div class="card-body">
+            <h3>Híbrido</h3>
+            <p>Encontros presenciais ao longo do mês combinados com o acompanhamento online — pra quem quer presença sem abrir mão da flexibilidade.</p>
+            <div class="tags"><span>1, 2 ou 4 encontros/mês</span><span>Essencial ou Performance</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section class="planos" id="planos">
+    <div class="wrap">
+      <p class="kicker">Planos</p>
+      <h2>Planos pra <span class="azul">cada rotina</span></h2>
+      <p class="lead" style="margin-top:14px">Avaliação física incluída no Personal Presencial e na Consultoria Online. Escolha o formato e chame no WhatsApp pra começar.</p>
+
+      <!-- Consultoria -->
+      <div class="grupo">
+        <div class="grupo-cab">
+          <h3>Consultoria <span class="azul">Online</span></h3>
+          <span class="nota" id="periodoNota">Valores por mês no plano mensal.</span>
+          <div class="periodos" role="group" aria-label="Período do plano">
+            <button type="button" data-periodo="mensal" aria-pressed="true">Mensal</button>
+            <button type="button" data-periodo="trimestral" aria-pressed="false">Trimestral</button>
+            <button type="button" data-periodo="semestral" aria-pressed="false">Semestral</button>
+          </div>
+        </div>
+        <div class="planos-grid">
+          <article class="plano">
+            <h4>Essencial</h4>
+            <p class="desc">Pra quem quer treino certo e acompanhamento constante, de onde estiver.</p>
+            <div class="preco"><span class="valor" data-preco data-mensal="160" data-trimestral="140" data-semestral="125">R$ 160</span> <small>/mês</small></div>
+            <ul>
+              <li>Anamnese completa</li>
+              <li>Avaliação postural e funcional</li>
+              <li>Prescrição individualizada</li>
+              <li>Vídeos demonstrativos dos exercícios</li>
+              <li>Suporte no WhatsApp, resposta em até 24h úteis</li>
+            </ul>
+            <button class="btn btn-ghost" data-plano="Consultoria Online — Essencial" data-consultoria="1">Tenho interesse</button>
+          </article>
+          <article class="plano destaque">
+            <span class="selo">Mais completo</span>
+            <h4>Performance</h4>
+            <p class="desc">Pra quem busca o máximo de resultado, com acompanhamento próximo toda semana.</p>
+            <div class="preco"><span class="valor" data-preco data-mensal="240" data-trimestral="210" data-semestral="185">R$ 240</span> <small>/mês</small></div>
+            <ul>
+              <li>Tudo do plano Essencial</li>
+              <li>Periodização por calendário</li>
+              <li>Análise semanal dos seus vídeos de treino</li>
+              <li>Feedback semanal</li>
+              <li>Chamada mensal</li>
+            </ul>
+            <button class="btn btn-blue" data-plano="Consultoria Online — Performance" data-consultoria="1">Tenho interesse</button>
+          </article>
+        </div>
+      </div>
+
+      <!-- Híbrido -->
+      <div class="grupo">
+        <div class="grupo-cab">
+          <h3>Formato <span class="azul">Híbrido</span></h3>
+          <span class="nota">Encontros presenciais no mês + acompanhamento online.</span>
+        </div>
+        <div class="planos-grid">
+          <article class="plano">
+            <h4>Híbrido Essencial</h4>
+            <p class="desc">Presença nos momentos-chave do mês, com o treino seguindo online.</p>
+            <div class="faixas">
+              <div class="faixa"><span class="rotulo">1 encontro presencial/mês</span><span class="valor-faixa">R$ 300 <small>/mês</small></span></div>
+              <div class="faixa"><span class="rotulo">2 encontros presenciais/mês</span><span class="valor-faixa">R$ 440 <small>/mês</small></span></div>
+              <div class="faixa"><span class="rotulo">4 encontros presenciais/mês</span><span class="valor-faixa">R$ 600 <small>/mês</small></span></div>
+            </div>
+            <button class="btn btn-ghost" data-plano="Híbrido Essencial">Tenho interesse</button>
+          </article>
+          <article class="plano">
+            <h4>Híbrido Performance</h4>
+            <p class="desc">O acompanhamento mais próximo, unindo presencial e online.</p>
+            <div class="faixas">
+              <div class="faixa"><span class="rotulo">1 encontro presencial/mês</span><span class="valor-faixa">R$ 390 <small>/mês</small></span></div>
+              <div class="faixa"><span class="rotulo">2 encontros presenciais/mês</span><span class="valor-faixa">R$ 540 <small>/mês</small></span></div>
+              <div class="faixa"><span class="rotulo">4 encontros presenciais/mês</span><span class="valor-faixa">R$ 720 <small>/mês</small></span></div>
+            </div>
+            <button class="btn btn-ghost" data-plano="Híbrido Performance">Tenho interesse</button>
+          </article>
+        </div>
+      </div>
+
+      <!-- Personal -->
+      <div class="grupo">
+        <div class="grupo-cab">
+          <h3>Personal <span class="azul">Presencial</span></h3>
+          <span class="nota">Em São Paulo, com avaliação física incluída.</span>
+        </div>
+        <article class="plano plano-largo">
+          <div>
+            <h4>Acompanhamento total</h4>
+            <p class="desc">O Dan do seu lado em todas as sessões: execução corrigida na hora, progressão de cargas e evolução registrada.</p>
+            <button class="btn btn-blue" data-plano="Personal Presencial">Tenho interesse</button>
+          </div>
+          <div class="faixas">
+            <div class="faixa"><span class="rotulo">2x por semana</span><span class="valor-faixa">R$ 920 <small>/mês</small></span></div>
+            <div class="faixa"><span class="rotulo">3x por semana</span><span class="valor-faixa">R$ 1.260 <small>/mês</small></span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÚVIDAS + MENSAGEM -->
+  <section id="duvidas">
+    <div class="wrap duas">
+      <div>
+        <p class="kicker">Dúvidas frequentes</p>
+        <h2 style="margin-bottom:30px">Antes de <span class="azul">começar</span></h2>
+        <div class="faq-item">
+          <button aria-expanded="false">Nunca treinei. Posso começar?<span class="seta">▾</span></button>
+          <div class="resp">Pode. O treino começa do seu nível atual, com foco em aprender a execução certa antes de aumentar a carga.</div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">Onde acontecem os treinos presenciais?<span class="seta">▾</span></button>
+          <div class="resp">O atendimento presencial é em São Paulo. Já a consultoria online atende de qualquer lugar — você treina na sua academia ou em casa.</div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">Como funciona a consultoria online?<span class="seta">▾</span></button>
+          <div class="resp">Começa com anamnese e avaliação postural/funcional. Você recebe a prescrição individualizada com vídeos demonstrativos e suporte no WhatsApp. No plano Performance, entram ainda periodização por calendário, análise semanal dos seus vídeos, feedback semanal e chamada mensal.</div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">A avaliação física está incluída?<span class="seta">▾</span></button>
+          <div class="resp">Sim — a avaliação física está incluída tanto no Personal Presencial quanto na Consultoria Online, pra montar seu treino a partir do seu ponto de partida real.</div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">Qual a diferença entre Essencial e Performance?<span class="seta">▾</span></button>
+          <div class="resp">O Essencial tem tudo pra treinar com direção: avaliação, prescrição individualizada, vídeos demonstrativos e suporte. O Performance soma periodização por calendário, análise semanal de vídeos, feedback semanal e chamada mensal — acompanhamento mais próximo pra quem quer acelerar o resultado.</div>
+        </div>
+      </div>
+
+      <div class="montador" id="contato">
+        <p class="kicker">Primeiro passo</p>
+        <h2 style="font-size:2rem">Monte sua <span class="azul">primeira mensagem</span></h2>
+        <label for="objetivo">Seu objetivo</label>
+        <select id="objetivo">
+          <option>melhorar minha qualidade de vida</option>
+          <option>ganhar massa muscular</option>
+          <option>emagrecer</option>
+          <option>ganhar força</option>
+          <option>melhorar minha performance no esporte</option>
+          <option>voltar a treinar</option>
+        </select>
+        <label for="formato">Formato que você prefere</label>
+        <select id="formato">
+          <option>Consultoria Online — Essencial</option>
+          <option>Consultoria Online — Performance</option>
+          <option>Híbrido Essencial</option>
+          <option>Híbrido Performance</option>
+          <option selected>Personal Presencial</option>
+          <option>ainda não sei, quero uma indicação</option>
+        </select>
+        <label for="frequencia">Quantas vezes por semana consegue treinar?</label>
+        <select id="frequencia">
+          <option>2 vezes</option>
+          <option selected>3 vezes</option>
+          <option>4 vezes</option>
+          <option>5 vezes ou mais</option>
+        </select>
+        <div class="preview" id="preview" aria-live="polite"></div>
+        <div class="montador-acoes">
+          <a class="btn btn-wa" id="enviarWa" href="https://wa.me/5511961406124" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+            Enviar no WhatsApp
+          </a>
+          <button class="btn btn-ghost" id="copiar" type="button">Copiar mensagem</button>
+          <span class="copiado" id="copiado">Copiado ✓</span>
+        </div>
+        <p style="color:var(--muted);font-size:.92rem;margin:16px 0 0">A mensagem já vai pronta pro WhatsApp do Dan: <b style="color:#fff">(11) 96140-6124</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Bora treinar?</h2>
+        <p>Chama o Dan no WhatsApp, conta seu objetivo e marca a primeira conversa. O resto é constância.</p>
+        <div class="hero-ctas" style="justify-content:center">
+          <a class="btn btn-wa" href="https://wa.me/5511961406124?text=Oi%2C%20Dan!%20Vi%20seu%20site%20e%20quero%20come%C3%A7ar%20a%20treinar.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/dantreinador_/" target="_blank" rel="noopener">Instagram @dantreinador_</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#inicio" aria-label="Danilo Araujo — Performance e Fitness">
+        <span class="mono">DA</span>
+        <span class="nome">Danilo Araujo<small>Performance &amp; Fitness</small></span>
+      </a>
+      <span>Preparador físico · São Paulo · <a href="https://www.instagram.com/dantreinador_/" target="_blank" rel="noopener">@dantreinador_</a></span>
+      <span><a href="https://wa.me/5511961406124" target="_blank" rel="noopener">WhatsApp (11) 96140-6124</a></span>
     </div>
   </div>
+</footer>
 
-  <div class="hero" style="min-height: auto; padding: 80px 20px; margin-top: 90px;">
-    <h2 id="contato" style="margin-top: 0;">Vamos treinar?</h2>
-    <p>Atendimento presencial em São Paulo e consultoria online pra qualquer lugar. Me chama no WhatsApp pra conversar sobre seu objetivo.</p>
-    <a class="botao" href="https://wa.me/5511961406124?text=Oi%2C%20Danilo!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
-  </div>
+<a class="wa-flutuante" href="https://wa.me/5511961406124?text=Oi%2C%20Dan!%20Vi%20seu%20site%20e%20quero%20come%C3%A7ar%20a%20treinar.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener" aria-label="Chamar o Dan no WhatsApp">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+  WhatsApp
+</a>
 
-  <p style="margin-top: 80px; color: #94A3B8; font-size: 14px;">
-    Danilo Araujo — Performance & Fitness<br>
-    @dantreinador_
-  </p>
+<script>
+  // menu mobile
+  var burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){
+    var aberto = menu.classList.toggle('aberto');
+    burger.setAttribute('aria-expanded', aberto);
+    burger.textContent = aberto ? '✕' : '☰';
+  });
+  menu.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') { menu.classList.remove('aberto'); burger.textContent = '☰'; burger.setAttribute('aria-expanded','false'); }
+  });
 
-  <a class="flutuante" href="https://wa.me/5511961406124?text=Oi%2C%20Danilo!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  // faixa rolando: duplica o conteúdo pra loop contínuo
+  var track = document.getElementById('stripTrack');
+  track.innerHTML += track.innerHTML;
 
-  <!-- A FAZER: fotos ou vídeos reais do Dan -->
-  <script>
-    const observador = new IntersectionObserver((entradas) => {
-      entradas.forEach((entrada) => {
-        if (entrada.isIntersecting) {
-          entrada.target.classList.add('visivel');
-        }
+  // FAQ
+  document.querySelectorAll('.faq-item button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement, aberto = item.classList.toggle('aberto');
+      btn.setAttribute('aria-expanded', aberto);
+    });
+  });
+
+  // período da consultoria (mensal / trimestral / semestral)
+  var periodoAtual = 'mensal';
+  var periodoNota = document.getElementById('periodoNota');
+  document.querySelectorAll('[data-periodo]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      periodoAtual = btn.getAttribute('data-periodo');
+      document.querySelectorAll('[data-periodo]').forEach(function(b){
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
       });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.revelar').forEach((el) => observador.observe(el));
-  </script>
+      periodoNota.textContent = 'Valores por mês no plano ' + periodoAtual + '.';
+      document.querySelectorAll('[data-preco]').forEach(function(el){
+        el.textContent = 'R$ ' + el.getAttribute('data-' + periodoAtual);
+        el.classList.remove('trocou'); void el.offsetWidth; el.classList.add('trocou');
+      });
+      atualizar();
+    });
+  });
+
+  // montador de mensagem -> WhatsApp
+  var objetivo = document.getElementById('objetivo'),
+      formato = document.getElementById('formato'),
+      frequencia = document.getElementById('frequencia'),
+      preview = document.getElementById('preview'),
+      enviarWa = document.getElementById('enviarWa'),
+      detalhePlano = '';
+  function atualizar(){
+    var trechoFormato;
+    if (formato.value.indexOf('ainda não sei') === 0) {
+      trechoFormato = 'ainda não sei o formato ideal e quero uma indicação';
+    } else {
+      trechoFormato = 'tenho interesse no plano ' + formato.value + detalhePlano;
+    }
+    var msg = 'Oi, Dan! Vi seu site e quero começar a treinar. Meu objetivo é ' + objetivo.value +
+      ', ' + trechoFormato +
+      ' e consigo treinar ' + frequencia.value + ' por semana. Pode me passar mais informações?';
+    preview.textContent = msg;
+    enviarWa.href = 'https://wa.me/5511961406124?text=' + encodeURIComponent(msg);
+  }
+  [objetivo, frequencia].forEach(function(el){ el.addEventListener('change', atualizar); });
+  formato.addEventListener('change', function(){ detalhePlano = ''; atualizar(); });
+  atualizar();
+
+  // botões dos planos preenchem o formato e rolam até a mensagem
+  document.querySelectorAll('[data-plano]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      formato.value = btn.getAttribute('data-plano');
+      detalhePlano = btn.getAttribute('data-consultoria') ? ' (' + periodoAtual + ')' : '';
+      atualizar();
+      document.getElementById('contato').scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  });
+
+  // copiar mensagem (alternativa)
+  var copiado = document.getElementById('copiado');
+  document.getElementById('copiar').addEventListener('click', function(){
+    function ok(){ copiado.classList.add('on'); setTimeout(function(){ copiado.classList.remove('on'); }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(preview.textContent).then(ok).catch(function(){ selecionar(); });
+    } else { selecionar(); }
+    function selecionar(){
+      var r = document.createRange(); r.selectNodeContents(preview);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); ok();
+    }
+  });
+
+  // revelação suave ao rolar
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var alvos = document.querySelectorAll('.passo, .card, .plano, .faq-item, .montador, .sobre-arte, .cta');
+    var obs = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); }
+      });
+    }, {threshold: .12});
+    alvos.forEach(function(el){ el.classList.add('reveal'); obs.observe(el); });
+  }
+</script>
 </body>
 </html>
